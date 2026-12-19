@@ -1,0 +1,6 @@
+# Jupyter notebook support.
+notebook
+ipykernel
+
+# Numerical arrays and 32-bit unsigned integers.
+numpy
