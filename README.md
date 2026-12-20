@@ -1,70 +1,31 @@
 # Computational Theory
 
-BSc (Hons) in Computing in Software Development – Year 4 – Computational Theory Module
+Computational Theory — Year 4, BSc (Hons) Computing in Software Development, Atlantic Technological University (ATU), 2026/2027.
+
+**Author:** Craig Roche
 
 ## Overview
 
-This repository contains my assessment for the Computational
-Theory module as part of the BSc (Hons) in Computing in
-Software Development at Atlantic Technological University.
+This assessment investigates and implements SHA-256, a cryptographic hash function that converts an input message into a 256-bit digest. The implementation uses Python and NumPy and follows the [NIST Secure Hash Standard (FIPS 180-4)](https://doi.org/10.6028/NIST.FIPS.180-4).
 
-The assessment investigates and implements the SHA-256
-cryptographic hashing algorithm using Python and NumPy,
-based on the NIST Secure Hash Standard (FIPS 180-4).
+The [assessment notebook](problems.ipynb) develops the algorithm incrementally, from data representation and bitwise operations to constant generation, message padding, compression and the complete hash function. Python's `hashlib` is used for independent validation, not to implement the algorithm.
 
-The purpose of this assessment is to develop an understanding
-of the mathematical and computational operations underlying
-SHA-256 rather than relying solely on an existing
-cryptographic library.
+## Repository Contents
 
-## Assessment Problems
+| File | Purpose |
+|---|---|
+| [problems.ipynb](problems.ipynb) | Problems 1–6, with explanations, implementations, tests and references. |
+| [requirements.txt](requirements.txt) | Python package dependencies. |
+| [AGENTS.md](AGENTS.md) | Assessment guidance for AI coding agents. |
+| [.gitignore](.gitignore) | Exclusions for local and generated files. |
 
-The assessment is divided into the following problems:
+Problem 0 concerns project management through [GitHub Issues](https://github.com/CraigRocheATU/computational_theory/issues).
 
-| Problem | Description |
-|---------|-------------|
-| 0 | Tracking development progress using GitHub Issues. |
-| 1 | Representing SHA-256 data in Python and NumPy. |
-| 2 | Implementing Boolean and bitwise operations. |
-| 3 | Generating SHA-256 round constants and initial hash values. |
-| 4 | Implementing message padding and block parsing. |
-| 5 | Implementing the SHA-256 compression function. |
-| 6 | Combining and testing the complete SHA-256 algorithm. |
+## Getting Started
 
-Each problem is documented within `problems.ipynb` using
-Markdown explanations, mathematical definitions, Python
-implementations and tests.
+Install [Python](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads) before following these steps.
 
-## Repository Structure
-
-```text
-computational_theory/
-├── problems.ipynb
-├── requirements.txt
-├── README.md
-├── AGENTS.md
-└── .gitignore
-```
-
-- `problems.ipynb` – Contains the assessment implementation,
-  explanations and tests.
-- `requirements.txt` – Lists the required Python packages.
-- `README.md` – Provides an overview and setup instructions.
-- `AGENTS.md` – Contains guidelines for AI-assisted development.
-- `.gitignore` – Excludes unnecessary local files from version control.
-
-## Requirements
-
-- Python 3.10 or later
-- Git
-- NumPy
-- Jupyter Notebook
-- IPython Kernel
-
-Python's standard library is also used, including `hashlib`
-for validating the SHA-256 implementation.
-
-## Installation and Setup
+The notebook's recorded Python version is 3.12.2. The required Python packages are NumPy, Jupyter Notebook and ipykernel. No external datasets, API keys or services are required.
 
 ### 1. Clone the Repository
 
@@ -79,25 +40,15 @@ cd computational_theory
 python -m venv .venv
 ```
 
-Activate the virtual environment.
+Activate the virtual environment using the command appropriate to your operating system and terminal:
 
-Windows (Git Bash):
+| Environment | Command |
+|---|---|
+| Windows (Git Bash) | `source .venv/Scripts/activate` |
+| Windows (PowerShell) | `.\.venv\Scripts\Activate.ps1` |
+| Linux/macOS | `source .venv/bin/activate` |
 
-```bash
-source .venv/Scripts/activate
-```
-
-Windows (PowerShell):
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-Linux/macOS:
-
-```bash
-source .venv/bin/activate
-```
+On systems where Python 3 is invoked as `python3`, use that command when creating the virtual environment.
 
 ### 3. Install Dependencies
 
@@ -105,71 +56,43 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### 4. Launch Jupyter Notebook
+### 4. Run the Notebook
 
 ```bash
-jupyter notebook problems.ipynb
+python -m notebook problems.ipynb
 ```
 
-Once the notebook has opened, restart the kernel and run
-all cells sequentially to execute the complete assessment.
+In Jupyter, select the Python kernel associated with the virtual environment if prompted. Restart the kernel and run all cells from top to bottom.
 
-## Testing and Validation
+The tests execute as part of the notebook. A successful run should complete without errors or failed assertions.
 
-The individual components of SHA-256 are tested independently
-before being combined into a complete implementation.
+## Validation
 
-The completed implementation is compared against Python's
-`hashlib.sha256()` function using a range of inputs, including:
+The notebook validates the individual components and compares the completed `sha256(msg)` function against Python's [hashlib](https://docs.python.org/3/library/hashlib.html) implementation.
+
+Test cases include:
 
 - Empty messages.
-- Short ASCII messages.
-- Non-ASCII messages encoded using UTF-8.
-- Messages close to padding boundaries.
-- Longer messages requiring multiple compression operations.
+- ASCII and UTF-8 encoded messages.
+- Message padding boundary cases.
+- Messages spanning multiple 512-bit blocks.
 
-Assertions are used throughout the notebook to verify the
-correctness of the implementation.
-
-## Example Usage
-
-After executing the notebook, the SHA-256 function can be
-called using a bytes object.
+For example, after running the notebook, evaluating:
 
 ```python
 sha256(b"abc")
 ```
 
-Expected output:
+Returns the expected 64-character hexadecimal digest:
 
 ```text
 ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
 ```
 
-## Implementation Limitations
+This implementation is intended for educational purposes rather than production cryptographic applications.
 
-This implementation was developed for educational purposes
-to demonstrate the computational processes underlying SHA-256.
+## Generative AI Usage
 
-While the implementation follows the NIST Secure Hash
-Standard, established cryptographic libraries such as
-`hashlib` are more appropriate for production applications
-due to their optimised performance and extensive testing.
+[OpenAI ChatGPT](https://chatgpt.com/) was used to assist with understanding the SHA-256 algorithm, generating and refining code, debugging, testing and preparing documentation, including this README.
 
-## References
-
-- [NIST FIPS 180-4 – Secure Hash Standard](https://doi.org/10.6028/NIST.FIPS.180-4)
-- [NumPy Documentation](https://numpy.org/doc/stable/)
-- [Python hashlib Documentation](https://docs.python.org/3/library/hashlib.html)
-- [Python Documentation](https://docs.python.org/3/)
-- [Jupyter Notebook Documentation](https://jupyter-notebook.readthedocs.io/)
-
-## Author
-
-Craig Roche
-
-BSc (Hons) in Computing in Software Development – Year 4
-
-Atlantic Technological University, Galway
-
-Academic Year 2026/2027
+The notebook includes validation against the NIST standard and Python's `hashlib` implementation.
